@@ -1,0 +1,22 @@
+{{!
+    @template local_inlinegrades/details_assign_class
+
+    A teacher's view of an assignment: how many have handed in and been graded.
+
+    Example context (json):
+    {
+        "rows": [
+            {"label": "Participants", "value": 48},
+            {"label": "Submitted", "value": 44}
+        ],
+        "gradingurl": "https://example.com/mod/assign/view.php?id=5&action=grading"
+    }
+}}
+<div class="local-inlinegrades-detailsbody">
+    <dl class="local-inlinegrades-counts">
+        {{#rows}}
+        <div><dt>{{label}}</dt><dd>{{value}}</dd></div>
+        {{/rows}}
+    </dl>
+    <a href="{{gradingurl}}">{{#str}}opengrading, local_inlinegrades{{/str}}</a>
+</div>

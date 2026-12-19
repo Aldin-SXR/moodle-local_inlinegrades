@@ -1,0 +1,32 @@
+{{!
+    @template local_inlinegrades/details_quiz_class
+
+    A teacher's view of a quiz: the class's average mark on each question.
+
+    Example context (json):
+    {
+        "rows": [
+            {"number": "1", "name": "Singly vs doubly", "percent": 94, "low": false},
+            {"number": "2", "name": "Tail insert cost", "percent": 41, "low": true}
+        ],
+        "hasrows": true,
+        "reporturl": "https://example.com/mod/quiz/report.php?id=5&mode=overview"
+    }
+}}
+<div class="local-inlinegrades-detailsbody">
+    {{#hasrows}}
+    <p class="local-inlinegrades-detailsmeta"><strong>{{#str}}averageperquestion, local_inlinegrades{{/str}}</strong></p>
+    <ul class="local-inlinegrades-bars list-unstyled">
+        {{#rows}}
+        <li>
+            <span class="local-inlinegrades-barlabel">{{number}} · {{name}}</span>
+            <span class="local-inlinegrades-bar" aria-hidden="true"><span class="{{#low}}low{{/low}}" style="width: {{percent}}%"></span></span>
+            <span class="local-inlinegrades-barvalue{{#low}} low{{/low}}">{{percent}}%</span>
+        </li>
+        {{/rows}}
+    </ul>
+    <p class="local-inlinegrades-hint">{{#str}}lowquestions, local_inlinegrades{{/str}}</p>
+    {{/hasrows}}
+    {{^hasrows}}<p>{{#str}}nogradesyet, local_inlinegrades{{/str}}</p>{{/hasrows}}
+    <a href="{{reporturl}}">{{#str}}openreport, local_inlinegrades{{/str}}</a>
+</div>

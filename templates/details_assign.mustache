@@ -1,0 +1,37 @@
+{{!
+    @template local_inlinegrades/details_assign
+
+    A student's grade, feedback and rubric for an assignment, from the
+    assignment's own feedback summary.
+
+    Example context (json):
+    {
+        "grade": "18.00 / 20.00",
+        "gradeddate": "12/12/26, 10:15",
+        "grader": "Aldin K.",
+        "feedback": [{"name": "Feedback comments", "html": "<p>Clean implementation.</p>"}],
+        "hasfeedback": true,
+        "rubric": "",
+        "viewurl": "https://example.com/mod/assign/view.php?id=5"
+    }
+}}
+<div class="local-inlinegrades-detailsbody">
+    <p class="local-inlinegrades-detailsmeta">
+        {{#gradeddate}}<span>{{#str}}gradedonat, local_inlinegrades, {{gradeddate}}{{/str}}</span>{{/gradeddate}}
+        {{#grader}}<span>{{#str}}gradedby, local_inlinegrades, {{grader}}{{/str}}</span>{{/grader}}
+        <a href="{{viewurl}}">{{#str}}openassignment, local_inlinegrades{{/str}}</a>
+    </p>
+    {{#feedback}}
+    <div class="local-inlinegrades-feedbackitem">
+        <strong>{{name}}</strong>
+        <div>{{{html}}}</div>
+    </div>
+    {{/feedback}}
+    {{#rubric}}
+    <div class="local-inlinegrades-rubric">
+        <strong>{{#str}}gradebreakdown, local_inlinegrades{{/str}}</strong>
+        {{{rubric}}}
+    </div>
+    {{/rubric}}
+    {{^hasfeedback}}{{^rubric}}<p class="mb-0">{{#str}}nofeedback, local_inlinegrades{{/str}}</p>{{/rubric}}{{/hasfeedback}}
+</div>

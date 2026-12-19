@@ -1,0 +1,31 @@
+{{!
+    @template local_inlinegrades/summary
+
+    The line under (or beside) one activity's name: a pill, a few words after
+    it, an optional link (teachers' "need grading"), and the small button that
+    opens the details in a popup titled with the activity's name.
+
+    Example context (json):
+    {
+        "cmid": 12,
+        "pill": "8.50 / 10.00",
+        "tone": "graded",
+        "meta": "85.00 % · Highest grade of 2 attempts",
+        "hasmeta": true,
+        "action": null,
+        "hasdetails": true,
+        "title": "Quiz 3",
+        "detailslabel": "Grade details for Quiz 3",
+        "inline": false
+    }
+}}
+<span class="local-inlinegrades{{#inline}} local-inlinegrades-inline{{/inline}}" data-region="local_inlinegrades-summary" data-cmid="{{cmid}}">
+    <span class="local-inlinegrades-pill local-inlinegrades-tone-{{tone}}">{{pill}}</span>
+    {{#hasmeta}}<span class="local-inlinegrades-meta">{{meta}}</span>{{/hasmeta}}
+    {{#action}}<a class="local-inlinegrades-pill local-inlinegrades-tone-missing" href="{{url}}">{{text}}</a>{{/action}}
+    {{#hasdetails}}
+    <button type="button" class="local-inlinegrades-more btn btn-icon" data-action="local_inlinegrades-details"
+            data-cmid="{{cmid}}" data-title="{{title}}" aria-haspopup="dialog"
+            title="{{detailslabel}}" aria-label="{{detailslabel}}">{{#pix}}i/info, core{{/pix}}</button>
+    {{/hasdetails}}
+</span>

@@ -1,0 +1,65 @@
+{{!
+    @template local_inlinegrades/details_quiz
+
+    A student's marks and feedback for each question of the attempt their
+    grade comes from. Columns appear only as the quiz and course allow.
+
+    Example context (json):
+    {
+        "attempt": "Attempt 2, finished 9/12/26, 14:32",
+        "reviewurl": "https://example.com/mod/quiz/review.php?attempt=4",
+        "rows": [
+            {"number": "1", "name": "Singly vs doubly linked", "status": "Correct", "stateclass": "correct",
+             "marks": "1.00 / 1.00", "feedback": ""}
+        ],
+        "showmarks": true,
+        "showfeedback": true,
+        "total": "8.50 / 10.00",
+        "overall": "<p>Good work.</p>"
+    }
+}}
+<div class="local-inlinegrades-detailsbody">
+    <p class="local-inlinegrades-detailsmeta">
+        <span>{{attempt}}</span>
+        {{#reviewurl}}<a href="{{reviewurl}}">{{#str}}reviewattempt, local_inlinegrades{{/str}}</a>{{/reviewurl}}
+    </p>
+    <table class="generaltable local-inlinegrades-questions">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">{{#str}}question, local_inlinegrades{{/str}}</th>
+                <th scope="col">{{#str}}status, local_inlinegrades{{/str}}</th>
+                {{#showmarks}}<th scope="col" class="text-end">{{#str}}marks, local_inlinegrades{{/str}}</th>{{/showmarks}}
+                {{#showfeedback}}<th scope="col">{{#str}}feedback, local_inlinegrades{{/str}}</th>{{/showfeedback}}
+            </tr>
+        </thead>
+        <tbody>
+            {{#rows}}
+            <tr>
+                <th scope="row">{{number}}</th>
+                <td>{{name}}</td>
+                <td><span class="local-inlinegrades-state {{stateclass}}">{{status}}</span></td>
+                {{#showmarks}}<td class="text-end text-nowrap">{{marks}}</td>{{/showmarks}}
+                {{#showfeedback}}<td class="local-inlinegrades-feedback">{{{feedback}}}</td>{{/showfeedback}}
+            </tr>
+            {{/rows}}
+        </tbody>
+        {{#total}}
+        <tfoot>
+            <tr>
+                <th scope="row"></th>
+                <td>{{#str}}total, local_inlinegrades{{/str}}</td>
+                <td></td>
+                <td class="text-end text-nowrap">{{total}}</td>
+                {{#showfeedback}}<td></td>{{/showfeedback}}
+            </tr>
+        </tfoot>
+        {{/total}}
+    </table>
+    {{#overall}}
+    <div class="local-inlinegrades-overall">
+        <strong>{{#str}}overallfeedback, local_inlinegrades{{/str}}</strong>
+        {{{overall}}}
+    </div>
+    {{/overall}}
+</div>
